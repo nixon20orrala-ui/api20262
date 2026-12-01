@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Iniciar Sesión - appPedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Usuario</ion-label>
+    <ion-input [(ngModel)]="usr_usuario" type="text" placeholder="admin"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Contraseña</ion-label>
+    <ion-input [(ngModel)]="usr_clave" type="password" placeholder="********"></ion-input>
+  </ion-item>
+
+  <ion-text color="danger" *ngIf="errorMsg">
+    <p>{{ errorMsg }}</p>
+  </ion-text>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="ingresar()" [disabled]="cargando">
+    {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+  </ion-button>
+</ion-content>

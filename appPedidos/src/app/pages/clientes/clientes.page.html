@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Clientes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cargarClientes()">Actualizar</ion-button>
+      <ion-button (click)="cerrarSesion()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-spinner *ngIf="cargando"></ion-spinner>
+
+  <ion-text color="danger" *ngIf="errorMsg">
+    <p>{{ errorMsg }}</p>
+  </ion-text>
+
+  <ion-list *ngIf="!cargando && clientes.length > 0">
+    <ion-item *ngFor="let c of clientes">
+      <ion-label>
+        <h2>{{ c.cli_nombre }}</h2>
+        <p>ID: {{ c.cli_id }} — Estado: {{ c.cli_activo === 1 ? 'Activo' : 'Inactivo' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <p *ngIf="!cargando && !errorMsg && clientes.length === 0">
+    No hay clientes registrados.
+  </p>
+</ion-content>
