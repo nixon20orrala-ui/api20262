@@ -36,16 +36,35 @@ console.log('Carpeta uploads expuesta:'+__dirname, uploadsPath);
 //app.use('/uploads', express.static(uploadsPath));
 app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
+// //indicar las rutas
+// app.use('/api', clientesRoutes);
+// app.use("/api", productosRoutes);
+// app.use("/api", pedidosRoutes);
+// app.use("/api", LoginRoutes);
+// app.use((req, res, next) => {
+//     res.status(404).json({
+//         message: "Endpoint not found"
+//     });
+
+// }  
+// )
+// export default app; 
 //indicar las rutas
 app.use('/api', clientesRoutes);
 app.use("/api", productosRoutes);
 app.use("/api", pedidosRoutes);
 app.use("/api", LoginRoutes);
-app.use((req, res, next) => {
-    res.status(404).json({
-        message: "Endpoint not found"
-    });
 
-}  
-)
-export default app; 
+// Ruta raíz para comprobar que el API está activo
+app.get("/", (req, res) => {
+  res.json({ status: "ok", service: "API20262" });
+});
+
+app.use((req, res, next) => {
+  res.status(404).json({
+    message: "Endpoint not found"
+  });
+}
+);
+
+export default app;
