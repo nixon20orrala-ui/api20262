@@ -21,9 +21,10 @@ app.use(express.json());
 
 //permisos 
 const corsOptions = {
-    origin: 'true',
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    credentials: true,
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: false,
 };
 app.use(cors(corsOptions));
 

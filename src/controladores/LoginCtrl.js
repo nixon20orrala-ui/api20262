@@ -1,7 +1,20 @@
 import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
 import { conmysql } from "../bd.js";
 import { JWT_SECRET, JWT_EXPIRES_IN } from "../config.js";
 
+
+const validarClave = async (claveIngresada, claveGuardada) => {
+  if (typeof claveGuardada !== "string") {
+    return false;
+  }
+
+  if (/^\$2[aby]\$(0[4-9]|[12]\d|3[01])\$[./A-Za-z0-9]{53}$/.test(claveGuardada)) {
+    return bcrypt.compare(claveIngresada, claveGuardada);
+  }
+
+  return claveGuardada === claveIngresada;
+};
 
 export const login = async (req, resp) => {
   const usuario =
@@ -45,11 +58,11 @@ export const login = async (req, resp) => {
 
     const usuarioEncontrado = usuarios[0];
 
-    if (usuarioEncontrado.usr_activo !== 1) {
+    if (Number(usuarioEncontrado.usr_activo) !== 1) {
       return resp.status(403).json({ message: "El usuario está inactivo" });
     }
 
-    if (usuarioEncontrado.usr_clave !== clave) {
+    if (!(await validarClave(clave, usuarioEncontrado.usr_clave))) {
       return resp.status(401).json({ message: "Usuario o clave incorrectos" });
     }
 
